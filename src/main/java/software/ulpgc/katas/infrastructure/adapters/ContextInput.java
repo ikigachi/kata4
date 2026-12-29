@@ -15,7 +15,7 @@ public class ContextInput implements Input {
         return new Parameter() {
             @Override
             public String asString() {
-                return context.queryParam("n");
+                return context.queryParam(name);
             }
 
             @Override

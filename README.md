@@ -119,7 +119,7 @@ The base package is software.ulpgc.katas.
 | architecture/ports/Input and Output | Abstract request parameters and the textual result |
 | architecture/ports/MovieListSerializer | Define movie-list serialization independently of Gson |
 | architecture/usecases/SelectRandomMoviesUseCase | Validate n, shuffle a copy of the catalog, and select the requested movies |
-| infrastructure/adapters/ContextInput | Read n from Javalin's request context |
+| infrastructure/adapters/ContextInput | Read the requested query parameter by name from Javalin's request context |
 | infrastructure/adapters/JsonMovieCatalog | Load movie.json from the classpath using UTF-8 and Gson |
 | infrastructure/adapters/GsonSeriesSerializer | Implement MovieListSerializer and turn the selected movies into JSON |
 
@@ -133,9 +133,9 @@ The project applies the same approach to three catalogs. Each version uses a Jav
 
 | Branch | Catalog | Example request | Tests |
 |---|---|---|---|
-| [master](https://github.com/ikigachi/kata4/tree/master) · Movie version shown in the video | `movie.json` | `GET /movies?n=5` | 25 |
-| [book-version](https://github.com/ikigachi/kata4/tree/book-version) · Books | `book.json` | `GET /books?n=5` | 19 |
-| [videogame-version](https://github.com/ikigachi/kata4/tree/videogame-version) · Videogames | `videogame.json` | `GET /videogames?n=5` | 19 |
+| [master](https://github.com/ikigachi/kata4/tree/master) · Movie version shown in the video | `movie.json` | `GET /movies?n=5` | 26 |
+| [book-version](https://github.com/ikigachi/kata4/tree/book-version) · Books | `book.json` | `GET /books?n=5` | 20 |
+| [videogame-version](https://github.com/ikigachi/kata4/tree/videogame-version) · Videogames | `videogame.json` | `GET /videogames?n=5` | 20 |
 
 Each branch's commits show the catalog and selection use case, the HTTP route, and the tests. In all three versions, an integer `n` between 1 and 100 returns HTTP 200 and a JSON array of distinct entries. Missing, malformed or out-of-range values produce HTTP 400 with an explanation.
 
@@ -170,12 +170,13 @@ Run from the project root:
 mvn clean test
 ```
 
-The movie version on `master` has 25 passing test cases:
+The movie version on `master` has 26 passing test cases:
 
 | Test class | Cases | What it verifies |
 |---|---|---|
 | SelectRandomMoviesUseCaseTest | 6 | Requested counts, distinct selections, catalog membership, and rejection of out-of-range counts |
 | MovieJsonTest | 2 | Loading 100 distinct catalog movies, UTF-8 titles, and JSON serialization |
+| ContextInputTest | 1 | Reads title and year by name when the same request also includes n |
 | MoviesEndpointTest | 11 | Real HTTP 200/400 responses, JSON content type, valid counts, malformed parameters, and a successful request after an error |
 | InMemoryMovieRepositoryTest | 3 | Stable IDs, replacement, rejected changes preserving data, and immutable catalog snapshots |
 | MovieChangesUseCaseTest | 3 | Creation and replacement through ports, validation, and missing IDs preserving the catalog |
