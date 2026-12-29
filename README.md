@@ -119,7 +119,7 @@ The base package is software.ulpgc.katas.
 | architecture/ports/Input and Output | Abstract request parameters and the textual result |
 | architecture/ports/VideogameListSerializer | Define videogame-list serialization independently of Gson |
 | architecture/usecases/SelectRandomVideogamesUseCase | Validate n, shuffle a copy of the catalog, and select the requested videogames |
-| infrastructure/adapters/ContextInput | Read n from Javalin's request context |
+| infrastructure/adapters/ContextInput | Read the requested query parameter by name from Javalin's request context |
 | infrastructure/adapters/JsonVideogameCatalog | Load videogame.json from the classpath using UTF-8 and Gson |
 | infrastructure/adapters/GsonVideogameListSerializer | Implement VideogameListSerializer and turn the selected videogames into JSON |
 
@@ -131,9 +131,9 @@ The project applies the same approach to three catalogs. Each version uses a Jav
 
 | Branch | Catalog | Example request | Tests |
 |---|---|---|---|
-| [master](https://github.com/ikigachi/kata4/tree/master) · Movie version shown in the video | `movie.json` | `GET /movies?n=5` | 25 |
-| [book-version](https://github.com/ikigachi/kata4/tree/book-version) · Books | `book.json` | `GET /books?n=5` | 19 |
-| [videogame-version](https://github.com/ikigachi/kata4/tree/videogame-version) · Videogames | `videogame.json` | `GET /videogames?n=5` | 19 |
+| [master](https://github.com/ikigachi/kata4/tree/master) · Movie version shown in the video | `movie.json` | `GET /movies?n=5` | 26 |
+| [book-version](https://github.com/ikigachi/kata4/tree/book-version) · Books | `book.json` | `GET /books?n=5` | 20 |
+| [videogame-version](https://github.com/ikigachi/kata4/tree/videogame-version) · Videogames | `videogame.json` | `GET /videogames?n=5` | 20 |
 
 Each branch's commits show the catalog and selection use case, the HTTP route, and the tests. In all three versions, an integer `n` between 1 and 100 returns HTTP 200 and a JSON array of distinct entries. Missing, malformed or out-of-range values produce HTTP 400 with an explanation.
 
@@ -145,12 +145,13 @@ Run from the project root:
 mvn clean test
 ```
 
-The videogame version has 19 test cases:
+The videogame version has 20 test cases:
 
 | Test class | Cases | What it verifies |
 |---|---|---|
 | SelectRandomVideogamesUseCaseTest | 6 | Requested counts, distinct selections, catalog membership, and rejection of out-of-range counts |
 | VideogameJsonTest | 2 | Loading 100 distinct catalog videogames, UTF-8 titles, and JSON serialization |
+| ContextInputTest | 1 | Reads title and year by name when the same request also includes n |
 | VideogamesEndpointTest | 11 | Real HTTP 200/400 responses, JSON content type, valid counts, malformed parameters, and a successful request after an error |
 
 The HTTP tests start Javalin on a free local port and stop it when finished. They use the bundled catalog and require no external API. Maven writes the results to target/surefire-reports.
