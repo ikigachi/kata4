@@ -5,7 +5,7 @@ Request a random selection of movies and get their titles and release years as J
 
 <p align="center">
   <img alt="Java 26" src="https://img.shields.io/badge/Java-26-F89820?style=flat-square">
-  <img alt="Maven build" src="https://img.shields.io/badge/Maven-build-C71A36?style=flat-square">
+  <img alt="Maven 3.9.16" src="https://img.shields.io/badge/Maven-3.9.16-C71A36?style=flat-square">
   <img alt="Javalin 7.2.4" src="https://img.shields.io/badge/Javalin-7.2.4-1769AA?style=flat-square">
   <img alt="Gson 2.15.0" src="https://img.shields.io/badge/Gson-2.15.0-6A4BC6?style=flat-square">
 </p>
@@ -43,7 +43,7 @@ The catalog contains 100 distinct movies in [movie.json](src/main/resources/movi
 | SLF4J Simple | 2.0.20 | Server logging |
 | JUnit Jupiter | 5.11.4 | Automated tests |
 
-Maven downloads the dependencies declared in [`pom.xml`](pom.xml) on the first build.
+Run `mvn --version` to check that Apache Maven 3.9.16 is using JDK 26. Maven downloads the dependencies declared in [`pom.xml`](pom.xml) on the first build.
 
 ## Build and run
 
@@ -53,6 +53,7 @@ Clone the repository and select the final movie version:
 git clone https://github.com/ikigachi/kata4.git
 cd kata4
 git switch master
+mvn --version
 mvn clean compile
 ```
 
